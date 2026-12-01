@@ -1,0 +1,529 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f0f2f5;
+  --text: #161b22;
+  --text-secondary: #424a53;
+  --muted: #656d76;
+  --border: #dce1e8;
+  --accent: #0b5cad;
+  --accent-hover: #08488a;
+  --accent-soft: #e6eef8;
+  --ok: #1f7a4c;
+  --warn: #c26a00;
+
+  /* Isometric Factory Twin palette (Light) */
+  --ft-base-top: #f2f4f7;
+  --ft-base-left: #e4e8ee;
+  --ft-base-right: #d4dae3;
+  --ft-panel-top: #ffffff;
+  --ft-panel-left: #eef1f6;
+  --ft-panel-right: #dde3ec;
+  --ft-metal-top: #e8ecf2;
+  --ft-metal-left: #d6dce5;
+  --ft-metal-right: #c1cad6;
+  --ft-accent-top: #2f7bd1;
+  --ft-accent-left: #1a63b8;
+  --ft-accent-right: #0b4a94;
+  --ft-work-top: #f8fafc;
+  --ft-work-left: #cbd5e1;
+  --ft-work-right: #94a3b8;
+  --ft-alert-top: #f59e0b;
+  --ft-alert-left: #d97706;
+  --ft-alert-right: #b45309;
+  --ft-stroke-lo: #b8c2cf;
+  --ft-stroke-mid: #7d8999;
+  --ft-stroke-hi: #344054;
+  --ft-screen-bg: #0f172a;
+  --ft-screen-grid: #1e293b;
+  --ft-screen-ink: #e2e8f0;
+  --ft-belt: #334155;
+  --ft-belt-slat: #475569;
+  --ft-shadow: rgba(15, 23, 42, 0.12);
+}
+
+.dark {
+  --bg: #0c1017;
+  --surface: #131923;
+  --surface-alt: #1b2432;
+  --text: #e6edf3;
+  --text-secondary: #b6c2cf;
+  --muted: #8b949e;
+  --border: #253041;
+  --accent: #58a6ff;
+  --accent-hover: #79b8ff;
+  --accent-soft: #132843;
+  --ok: #3fb950;
+  --warn: #d29922;
+
+  /* Isometric Factory Twin palette (Dark) */
+  --ft-base-top: #1b2330;
+  --ft-base-left: #141b26;
+  --ft-base-right: #0f141d;
+  --ft-panel-top: #263142;
+  --ft-panel-left: #1e2736;
+  --ft-panel-right: #161d29;
+  --ft-metal-top: #313e52;
+  --ft-metal-left: #253042;
+  --ft-metal-right: #1c2533;
+  --ft-accent-top: #58a6ff;
+  --ft-accent-left: #2f7bd1;
+  --ft-accent-right: #1b5499;
+  --ft-work-top: #cbd5e1;
+  --ft-work-left: #94a3b8;
+  --ft-work-right: #64748b;
+  --ft-alert-top: #fbbf24;
+  --ft-alert-left: #f59e0b;
+  --ft-alert-right: #b45309;
+  --ft-stroke-lo: #36455c;
+  --ft-stroke-mid: #536682;
+  --ft-stroke-hi: #9bb0cc;
+  --ft-screen-bg: #070b12;
+  --ft-screen-grid: #152236;
+  --ft-screen-ink: #e2e8f0;
+  --ft-belt: #0f172a;
+  --ft-belt-slat: #293548;
+  --ft-shadow: rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+/* Subtle engineering blueprint background for Hero */
+.hero-grid {
+  background-image:
+    radial-gradient(circle at 80% 35%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 55%),
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* ================================
+   Factory Digital Twin SVG styles
+   ================================ */
+.ft-svg polygon,
+.ft-svg path,
+.ft-svg line,
+.ft-svg rect,
+.ft-svg circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.ft-shadow {
+  fill: var(--ft-shadow);
+  filter: blur(8px);
+}
+
+.ft-box polygon {
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+}
+
+.ft-stroke-lo polygon { stroke: var(--ft-stroke-lo); }
+.ft-stroke-mid polygon { stroke: var(--ft-stroke-mid); }
+.ft-stroke-hi polygon { stroke: var(--ft-stroke-hi); }
+.ft-stroke-accent polygon { stroke: var(--accent); }
+
+.ft-tone-base .ft-face-top { fill: var(--ft-base-top); }
+.ft-tone-base .ft-face-left { fill: var(--ft-base-left); }
+.ft-tone-base .ft-face-right { fill: var(--ft-base-right); }
+
+.ft-tone-panel .ft-face-top { fill: var(--ft-panel-top); }
+.ft-tone-panel .ft-face-left { fill: var(--ft-panel-left); }
+.ft-tone-panel .ft-face-right { fill: var(--ft-panel-right); }
+
+.ft-tone-metal .ft-face-top { fill: var(--ft-metal-top); }
+.ft-tone-metal .ft-face-left { fill: var(--ft-metal-left); }
+.ft-tone-metal .ft-face-right { fill: var(--ft-metal-right); }
+
+.ft-tone-accent .ft-face-top { fill: var(--ft-accent-top); }
+.ft-tone-accent .ft-face-left { fill: var(--ft-accent-left); }
+.ft-tone-accent .ft-face-right { fill: var(--ft-accent-right); }
+
+.ft-tone-workpiece .ft-face-top { fill: var(--ft-work-top); }
+.ft-tone-workpiece .ft-face-left { fill: var(--ft-work-left); }
+.ft-tone-workpiece .ft-face-right { fill: var(--ft-work-right); }
+
+.ft-tone-alert .ft-face-top { fill: var(--ft-alert-top); }
+.ft-tone-alert .ft-face-left { fill: var(--ft-alert-left); }
+.ft-tone-alert .ft-face-right { fill: var(--ft-alert-right); }
+
+.ft-floor-grid path {
+  fill: none;
+  stroke: var(--ft-stroke-lo);
+  stroke-width: 0.55;
+  opacity: 0.45;
+}
+
+.ft-safety-zone {
+  fill: color-mix(in srgb, var(--accent) 5%, transparent);
+  stroke: var(--accent);
+  stroke-width: 0.9;
+  stroke-dasharray: 4 3;
+  opacity: 0.6;
+}
+
+.ft-belt-surface {
+  fill: var(--ft-belt);
+  stroke: none;
+}
+
+.ft-belt-slats path {
+  fill: none;
+  stroke: var(--ft-belt-slat);
+  stroke-width: 1;
+}
+
+.ft-detail-line {
+  fill: none;
+  stroke: var(--ft-stroke-mid);
+  stroke-width: 0.7;
+  opacity: 0.7;
+}
+
+/* Robot arm styling */
+.ft-arm-outer {
+  fill: none;
+  stroke: var(--ft-stroke-hi);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ft-arm-inner {
+  fill: none;
+  stroke: var(--ft-panel-top);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ft-arm-gripper {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.ft-joint {
+  fill: var(--ft-panel-top);
+  stroke: var(--ft-stroke-hi);
+  stroke-width: 1.5;
+}
+
+.ft-joint-active {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+/* Vision QC laser fan */
+.ft-laser-pass {
+  fill: rgba(16, 185, 129, 0.22);
+  stroke: #10b981;
+  stroke-width: 0.8;
+}
+
+.ft-laser-alert {
+  fill: rgba(245, 158, 11, 0.28);
+  stroke: #f59e0b;
+  stroke-width: 1;
+}
+
+/* PLC Cabinet LEDs */
+.ft-led-ok { fill: #22c55e; }
+.ft-led-link { fill: #38bdf8; }
+.ft-led-warn { fill: #f59e0b; }
+.ft-led-off { fill: #64748b; opacity: 0.45; }
+
+/* OPC-UA Data Link Cable */
+.ft-link-cable {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+  animation: ft-dash-flow 1.2s linear infinite;
+}
+
+.ft-link-cable-static {
+  fill: none;
+  stroke: var(--ft-stroke-mid);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.ft-link-cable-off {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 1.4;
+  stroke-dasharray: 2 5;
+  opacity: 0.55;
+}
+
+.ft-packet-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 1.2;
+}
+
+@keyframes ft-dash-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* Projected Digital Twin SCADA Screen */
+.ft-screen-bg {
+  fill: var(--ft-screen-bg);
+  stroke: #334155;
+  stroke-width: 0.7;
+}
+
+.ft-screen-grid {
+  stroke: var(--ft-screen-grid);
+  stroke-width: 0.5;
+}
+
+.ft-screen-divider {
+  stroke: #263449;
+  stroke-width: 0.6;
+}
+
+.ft-scr-title {
+  fill: #94a3b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.3px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.ft-scr-metric {
+  fill: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.2px;
+  font-weight: 500;
+}
+
+.ft-scr-ok {
+  fill: #34d399;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.3px;
+  font-weight: 600;
+}
+
+.ft-scr-warn {
+  fill: #fbbf24;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.3px;
+  font-weight: 600;
+}
+
+.ft-scr-standby {
+  fill: #94a3b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.3px;
+  font-weight: 600;
+}
+
+.ft-scr-track {
+  fill: #131f33;
+  stroke: #3b82f6;
+  stroke-width: 0.6;
+}
+
+.ft-scr-node {
+  fill: #17253d;
+  stroke: #60a5fa;
+  stroke-width: 0.7;
+}
+
+.ft-scr-robot {
+  stroke: #93c5fd;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.ft-scr-robot-active {
+  stroke: #34d399;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ft-scr-dot {
+  fill: #ffffff;
+}
+
+.ft-scr-qc {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 0.7;
+  stroke-dasharray: 1.5 1.2;
+}
+
+.ft-scr-qc-active {
+  fill: rgba(16, 185, 129, 0.2);
+  stroke: #34d399;
+  stroke-width: 0.9;
+}
+
+.ft-scr-qc-alert {
+  fill: rgba(245, 158, 11, 0.25);
+  stroke: #fbbf24;
+  stroke-width: 0.9;
+}
+
+.ft-scr-part {
+  fill: #e2e8f0;
+  stroke: #38bdf8;
+  stroke-width: 0.5;
+}
+
+.ft-scr-part-pass {
+  fill: #34d399;
+  stroke: #ecfdf5;
+  stroke-width: 0.4;
+}
+
+.ft-scr-part-alert {
+  fill: #fbbf24;
+  stroke: #fffbeb;
+  stroke-width: 0.5;
+}
+
+/* ================================
+   Markdown Article Prose Styling
+   ================================ */
+.prose-note h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.prose-note h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.prose-note p {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.prose-note ul,
+.prose-note ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.prose-note ul { list-style-type: disc; }
+.prose-note ol { list-style-type: decimal; }
+
+.prose-note li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-note blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text);
+}
+
+.prose-note blockquote p {
+  margin-bottom: 0;
+  color: var(--text);
+}
+
+.prose-note code {
+  font-size: 0.875em;
+  padding: 0.15rem 0.38rem;
+  border-radius: 0.35rem;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.prose-note pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: 0.65rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.prose-note pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose-note table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+}
+
+.prose-note th,
+.prose-note td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.prose-note th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose-note td {
+  color: var(--text-secondary);
+}
